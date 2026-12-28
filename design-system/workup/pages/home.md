@@ -5,10 +5,10 @@ This page override refines the generated WORKUP master. The UI Pro Max data sear
 ## Design plan
 
 - **Audience and task:** Korean construction workers checking tomorrow's verified jobs and practical peer conversations between shifts, often on a phone.
-- **Palette:** White `#FFFFFF` holds the reading feed against a light neutral canvas `#F3F2EF`; dark ink `#1D2226` anchors headings and detail; blue `#0A66C2` marks primary actions and selected states; gray `#5E666D` and fine separators support secondary information. Green and amber/rust are limited to meaningful status cues.
+- **Palette:** White `#FFFFFF` holds the reading feed against a light neutral canvas `#F3F2EF`; dark ink `#1D2226` anchors headings and detail; deep mineral blue `#28566B` marks primary actions; ochre `#C78A4A` is a small WORKUP signature/status accent; gray `#5E666D` and fine separators support secondary information.
 - **Type:** Toss Product Sans, locally stored webfont subsets from the official Toss CDN, is used for Korean, Latin, and numbers. System sans is the fallback. One family keeps job conditions consistent; weight and size establish hierarchy.
-- **Layout:** Desktop uses a steady left navigation rail, a 640px work feed, and a 300px context rail. Mobile collapses to a single feed and a four-item bottom navigation with safe-area padding. Job location, pay, dates, and shift details remain in a stable order.
-- **Principles:** Conditions before decoration. Feed listings share one surface and are separated with fine rules, not a stack of floating cards. Verified-source cues stay beside the employer. Community posts use real trade language. Controls have touch-sized hit areas, clear empty states, responsive hover/pressed/focus feedback, and visible keyboard focus.
+- **Layout:** Desktop uses a steady left navigation rail, a 640px community-first feed, and a 300px context rail. Job search and listings follow posts. Mobile collapses to one community-first feed and a four-item bottom navigation with safe-area padding. Job location, pay, dates, and shift details remain in a stable order.
+- **Principles:** Conditions before decoration. Posts and jobs share a continuous reading surface with fine separators, not floating cards. Verified-source cues stay beside the employer. Community posts use real trade language. Controls have touch-sized hit areas, clear empty states, responsive pressed/focus feedback, and visible keyboard focus. Hover styling is limited to hover-capable devices.
 
 ```text
 Desktop

@@ -12,19 +12,19 @@ The first prototype used pine backgrounds, lime highlights, rust badges, rounded
 
 LinkedIn’s public product guidance describes the homepage as a feed for updates and sharing, with search spanning people, jobs, companies, and posts. Its engineering design notes emphasize shared semantic tokens, consistent reusable components, optional feed modules, and responsive behavior. WORKUP applies those principles to construction work: a consistent feed rhythm, neutral reading surfaces, a small semantic color set, clear search and filters, and details that are specific to field work. This is a design pattern reference, not a pixel copy of LinkedIn.
 
-The updated desktop treatment keeps WORKUP’s rail, feed, and context regions but softens their boundaries. The feed is one clear white reading surface against a light gray canvas. Job listings read as a continuous list divided by hairlines rather than separate floating cards. Community topics use the same low-noise row language. The weather module is a plain information surface; decorative rings, large tinted panels, and category-specific colored tiles are removed. Active filters use an underline, primary actions use blue, and verification is a text cue. Hover and keyboard focus states use consistent blue states. Mobile retains a single-column feed and bottom navigation.
+The updated treatment gives the social feed priority on desktop and mobile: community posts lead the main column, with job search and listings directly below. Clicking the WORKUP mark returns to this feed. The reading area is one clear white surface against a light neutral canvas; posts and jobs use continuous rows divided by hairlines. The weather module is plain information; decorative rings, large tinted panels, and category-colored tiles are removed. WORKUP uses a deep mineral blue `#28566B` with a small ochre `#C78A4A` mark, distinguishing it from LinkedIn’s brighter blue while retaining white/ink contrast. Primary actions are text-and-icon controls rather than filled boxes. Touch layouts suppress hover-only states and show a clear pressed state.
 
 ## Visual system
 
 - Canvas `#F3F2EF`, reading surface `#FFFFFF`, text `#1D2226`, muted text `#5E666D`, and separators `#E0E3E6`.
-- Blue `#0A66C2` is the primary action and selected-state color, anchored by white surfaces and dark ink. Green is removed from broad surfaces; reserve semantic green for confirmed/safe states only. Amber/rust is only for genuine urgency.
+- Deep mineral blue `#28566B` is the primary action and selected-state color, anchored by white surfaces and dark ink. A restrained ochre `#C78A4A` belongs to the WORKUP mark and genuine status highlights. Avoid broad color fills.
 - Feed rows rely on alignment, type scale, spacing, and separators. Use an outlined or filled container only when it establishes a meaningful interaction boundary.
 - Toss Product Sans: application typeface, with regular and bold WOFF2 Korean glyph subsets stored locally; system sans fallback.
 - Semantic CSS tokens use action, surface, text, and status roles instead of tying component styles to a color name. Four-pixel base rhythm; larger section intervals at 16, 24, and 32 pixels. Controls use consistent compact radii; profile avatars remain circular.
 
 ## Page structure
 
-Desktop: navigation rail → central job/community feed → compact local context rail. Mobile: one-column feed, searchable jobs, wrapping trade filters, and four destination tabs pinned above the safe area. Job cards keep employer, source verification, worksite, pay unit, dates, gathering time, and application action in a predictable order.
+Desktop: navigation rail → community feed → job search/list → compact local context rail. Mobile: one-column community-first feed followed by searchable jobs, horizontally scrollable trade filters, and four destination tabs pinned above the safe area. Job rows keep employer, source verification, worksite, pay unit, dates, gathering time, and application action in a predictable order.
 
 ## Interaction baseline
 

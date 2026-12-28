@@ -112,11 +112,16 @@ export default function Home() {
     setFeedTab(label === "저장한 일감" ? "저장한 일감" : label === "현장 커뮤니티" ? "현장 이야기" : "추천 일감");
   }
 
+  function goToFeed() {
+    navigate("둘러보기");
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+
   return (
     <div className="app-shell">
       <a className="skip-link" href="#main-content">본문 바로가기</a>
       <aside className="sidebar">
-        <a className="brand" href="#top" aria-label="워크업 홈"><span className="brand-mark"><i/><i/><i/></span><span>workup<span className="brand-period">.</span></span></a>
+        <a className="brand" href="#top" aria-label="워크업 피드로 이동" onClick={goToFeed}><span className="brand-mark"><i/><i/><i/></span><span>workup<span className="brand-period">.</span></span></a>
         <div className="side-context"><span className="context-dot"/> 오늘도 현장은 돌아갑니다</div>
         <nav className="side-nav" aria-label="주 메뉴">
           {navItems.map((item) => <button key={item.label} className={`nav-item ${section === item.label ? "active" : ""}`} aria-label={item.label} aria-current={section === item.label ? "page" : undefined} onClick={() => navigate(item.label)}><Icon name={item.icon}/><span>{item.label}</span>{item.label === "저장한 일감" && saved.length > 0 && <span className="nav-count">{saved.length}</span>}</button>)}
@@ -130,16 +135,22 @@ export default function Home() {
 
       <main className="main-area" id="main-content" tabIndex={-1}>
         <header className="topbar" id="top">
-          <div className="mobile-brand"><span className="brand-mark"><i/><i/><i/></span>workup<span className="brand-period">.</span></div>
+          <button className="mobile-brand" aria-label="워크업 피드로 이동" onClick={goToFeed}><span className="brand-mark"><i/><i/><i/></span>workup<span className="brand-period">.</span></button>
           <div className="location-switch"><Icon name="pin" size={16}/><span>경기 성남시</span><button className="location-change" onClick={() => notify("지역 선택은 준비 중이에요.")}>변경</button></div>
           <div className="top-actions"><label className="search-box"><Icon name="search" size={17}/><span className="sr-only">일감·현장 검색</span><input aria-label="일감·현장 검색" placeholder="공종, 현장, 지역 검색" value={query} onChange={(e) => setQuery(e.target.value)}/><kbd>⌘ K</kbd></label><button className="icon-button notification" aria-label="알림" onClick={() => notify("새로운 알림이 없어요.")}><Icon name="bell"/><span/></button><button className="mobile-profile" onClick={() => navigate("내 경력")} aria-label="내 경력"><div className="mini-avatar">김</div></button></div>
         </header>
 
         <div className="page-grid">
           <section className="feed-column">
-            <div className="welcome-row"><div><p className="eyebrow">미리보기 · 현장 데이터 연동 전</p><h1>{section === "현장 커뮤니티" ? <>현장 사람들,<br className="mobile-break"/> 요즘 어떤 얘기 나누세요?</> : section === "내 경력" ? <>현수님의 현장 경력</> : section === "저장한 일감" ? <>저장한 일감을<br className="mobile-break"/> 다시 확인해요</> : <>현수님, 오늘은<br className="mobile-break"/> 어떤 현장을 찾으세요?</>}</h1></div>{section !== "내 경력" && <button className="post-job-button" onClick={() => section === "현장 커뮤니티" ? setShowCompose(true) : notify("공고 등록 화면은 준비 중이에요.")}><Icon name="plus" size={17}/>{section === "현장 커뮤니티" ? "글쓰기" : "일감 올리기"}</button>}</div>
+            <div className="welcome-row" data-section={section}>
+              <div>
+                <h1>{section === "현장 커뮤니티" || section === "둘러보기" ? <>현장 사람들과<br className="mobile-break"/> 오늘 이야기를 나눠요</> : section === "내 경력" ? <>현수님의 현장 경력</> : section === "저장한 일감" ? <>저장한 일감을<br className="mobile-break"/> 다시 확인해요</> : <>내일 나갈 현장을<br className="mobile-break"/> 찾아볼까요?</>}</h1>
+                <p className="prototype-note">미리보기 · 현장 데이터 연동 전</p>
+              </div>
+              {section === "일감 찾기" && <button className="post-job-button" onClick={() => notify("공고 등록 화면은 준비 중이에요.")}><Icon name="plus" size={17}/>일감 올리기</button>}
+            </div>
 
-            {section !== "현장 커뮤니티" && section !== "내 경력" && <div className="quick-search"><div className="quick-search-icon"><Icon name="search" size={19}/></div><label className="quick-search-label" htmlFor="quick-search">공종·현장</label><input id="quick-search" aria-label="공종과 현장" placeholder="어떤 현장, 어떤 일을 찾으세요?" value={query} onChange={(e) => setQuery(e.target.value)}/><button onClick={() => document.getElementById("job-list")?.scrollIntoView({ behavior: "smooth" })}>찾아보기 <Icon name="arrow" size={16}/></button></div>}
+            {section !== "현장 커뮤니티" && section !== "내 경력" && <div className="quick-search"><div className="quick-search-icon"><Icon name="search" size={19}/></div><label className="quick-search-label" htmlFor="quick-search">공종·현장</label><input id="quick-search" aria-label="일감 검색어" placeholder="어떤 현장, 어떤 일을 찾으세요?" value={query} onChange={(e) => setQuery(e.target.value)}/><button onClick={() => document.getElementById("job-list")?.scrollIntoView({ behavior: "smooth" })}>찾아보기 <Icon name="arrow" size={16}/></button></div>}
 
             {section !== "현장 커뮤니티" && section !== "내 경력" && <section className="jobs-section" id="job-list">
               <div className="section-heading"><div><div className="section-title-line"><h2>{section === "저장한 일감" ? "다시 볼 현장" : "내일 나갈 수 있는 일감"}</h2><span className="live-dot"/> <span className="live-label">예시 공고</span></div><p>{section === "저장한 일감" ? "저장한 일감을 모아뒀어요" : "현장 조건과 공고를 읽는 방식이에요"}</p></div><button className="text-link" onClick={() => navigate("일감 찾기")}>일감 더 보기 <Icon name="arrow" size={15}/></button></div>
@@ -149,7 +160,7 @@ export default function Home() {
                 {filteredJobs.filter((job) => feedTab !== "저장한 일감" || saved.includes(job.id)).slice(0, 3).map((job) => <article className="job-card" key={job.id}>
                   <div className="job-card-top"><div className="company-mark">{job.company.slice(0, 1)}</div><div className="company-meta"><b>{job.company}{job.verified && <span className="verified"><Icon name="check" size={11}/> 확인</span>}</b><span>{job.site}</span></div><button className={`save-button ${saved.includes(job.id) ? "saved" : ""}`} aria-label={saved.includes(job.id) ? "저장 취소" : "일감 저장"} aria-pressed={saved.includes(job.id)} onClick={() => toggleSave(job.id)}><Icon name="bookmark" size={18}/></button></div>
                   <h3>{job.title}</h3><div className="job-facts"><span><Icon name="pin" size={14}/>{job.place}</span><span><Icon name="clock" size={14}/>{job.date}</span></div>
-                  <div className="job-bottom"><div className="pay"><strong>{job.pay}<small>만원</small></strong><span> · {job.unit.split(" · ")[1]}</span><div className="job-tags">{job.tags.map((tag) => <span key={tag}>{tag}</span>)}</div></div><button className={`apply-button ${applied.includes(job.id) ? "applied" : ""}`} onClick={() => handleApply(job.id)}>{applied.includes(job.id) ? "지원 완료" : "지원하기"}</button></div>
+                  <div className="job-bottom"><div className="pay"><strong>{job.pay}<small>만원</small></strong><span> · {job.unit.split(" · ")[1]}</span><div className="job-tags">{job.tags.map((tag) => <span key={tag}>{tag}</span>)}</div></div><button className={`apply-button ${applied.includes(job.id) ? "applied" : ""}`} onClick={() => handleApply(job.id)}>{applied.includes(job.id) ? "지원 완료" : "지원하기"}<Icon name={applied.includes(job.id) ? "check" : "arrow"} size={15}/></button></div>
                   <div className="job-foot"><span>{job.time}</span><span>{job.urgency ? <b className="urgency">{job.urgency}</b> : job.posted}</span></div>
                 </article>)}
                 {filteredJobs.filter((job) => feedTab !== "저장한 일감" || saved.includes(job.id)).length === 0 && <div className="empty-jobs"><Icon name={feedTab === "저장한 일감" ? "bookmark" : "search"} size={23}/><b>{feedTab === "저장한 일감" ? "아직 저장한 일감이 없어요" : "조건에 맞는 일감이 없어요"}</b><span>{feedTab === "저장한 일감" ? "마음에 드는 현장을 저장해 두세요." : "다른 공종이나 지역으로 다시 찾아보세요."}</span>{(trade !== "전체" || query) && <button onClick={() => { setTrade("전체"); setQuery(""); }}>전체 조건으로 다시 보기</button>}</div>}
